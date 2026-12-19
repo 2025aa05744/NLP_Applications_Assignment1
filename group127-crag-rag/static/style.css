@@ -1,0 +1,46 @@
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17332a;--accent:#1f7a5a;--mute:#6b7d76;--bad:#c0392b;--warn:#d68910;--ok:#1e8449;--line:#dbe5e0}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--accent);color:#fff}
+header h1{margin:0;font-size:20px}header h1 span{font-size:13px;font-weight:400;opacity:.85;margin-left:10px}
+.pill{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px;font-size:12px}
+main{display:flex;gap:18px;padding:18px 24px;align-items:flex-start}
+aside{width:290px;flex:none}
+aside section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+h3{margin:0 0 10px;font-size:14px}h2{font-size:15px;margin:0 0 8px}
+.content{flex:1;min-width:0}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:14px;text-align:center;position:relative;margin-bottom:8px}
+.drop.over{border-color:var(--accent);background:#eef8f3}.drop input{width:100%}
+.drop p{margin:6px 0 0;color:var(--mute);font-size:12px}
+button,.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block;margin:2px 2px 2px 0}
+button.ghost{background:#e6efea;color:var(--ink)}button:disabled{opacity:.5}
+input[type=range]{width:100%}label{display:block;margin-top:8px}
+.muted{color:var(--mute)}.hidden{display:none}
+#docs{list-style:none;padding:0;margin:8px 0 0;max-height:210px;overflow:auto;font-size:12px}
+#docs li{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid var(--line)}
+#docs .t{font-size:10px;background:#e6efea;border-radius:4px;padding:0 5px;white-space:nowrap}
+pre{font-size:11px;white-space:pre-wrap;background:#f0f5f2;padding:8px;border-radius:6px}
+.ask{display:flex;gap:8px}.ask input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.ask button{padding:10px 22px;font-size:15px}
+.examples{margin:8px 0 12px;font-size:12px;color:var(--mute)}
+.examples a{display:inline-block;margin:2px 4px;padding:2px 9px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;color:var(--ink)}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.flow i{color:var(--mute);font-style:normal}
+.node{padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:12px;transition:.2s}
+.node.active{border-color:var(--warn);background:#fff6e0;box-shadow:0 0 0 3px rgba(214,137,16,.2)}
+.node.done{border-color:var(--ok);background:#eaf7ef}.node.skipped{opacity:.45}.node.fail{border-color:var(--bad);background:#fdecea}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:120px}
+#log{max-height:640px;overflow:auto;font-size:12.5px}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-weight:600;font-size:12px;margin-bottom:8px}
+.badge.High{background:var(--ok)}.badge.Medium{background:var(--warn)}.badge.Low{background:var(--bad)}
+.ans{font-size:15px}.src{font-size:12px;color:var(--mute);margin-top:8px}
+.ev{border-left:3px solid var(--line);padding:2px 0 2px 8px;margin:7px 0}
+.ev b.n{text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+.ev.rewrite{border-color:var(--warn)}.ev.verify{border-color:var(--accent)}.ev.fallback{border-color:var(--bad)}
+.chunk{display:flex;gap:6px;margin:2px 0;font-size:11.5px}
+.g{flex:none;width:68px;text-align:center;border-radius:4px;color:#fff;font-size:10.5px;padding:1px 0;height:17px}
+.g.Relevant{background:var(--ok)}.g.Irrelevant{background:var(--bad)}
+.claim{font-size:12px;margin:3px 0}.claim.ok::before{content:"✔ ";color:var(--ok)}.claim.no::before{content:"✘ ";color:var(--bad)}
+.note{color:var(--mute);font-size:11px}
+@media(max-width:1000px){main{flex-direction:column}aside{width:100%}.cols{grid-template-columns:1fr}}

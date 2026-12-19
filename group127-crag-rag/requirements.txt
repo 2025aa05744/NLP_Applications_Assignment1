@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+chromadb
+pypdf
+rapidocr-onnxruntime
+pillow
+requests
+numpy
+# only needed for regenerating the PDF reports / figures
+reportlab==4.2.5
+matplotlib
+pypdfium2
+playwright

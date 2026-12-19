@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-Corrective Agentic RAG - Climate &amp; Environmental Reports</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Self-Corrective Agentic RAG <span>Group 127 · Climate &amp; Environmental Reports</span></h1>
+  <div id="backend" class="pill">loading…</div>
+</header>
+
+<main>
+  <aside>
+    <section>
+      <h3>1. Knowledge base</h3>
+      <div id="drop" class="drop">
+        <input id="files" type="file" multiple accept=".pdf,.txt,.png,.jpg,.jpeg">
+        <p>Drop or choose multiple <b>.pdf / .txt / .png / .jpg</b> files</p>
+      </div>
+      <button id="uploadBtn">Upload &amp; index</button>
+      <div id="uploadMsg" class="muted"></div>
+      <ul id="docs"></ul>
+      <div id="chunkCount" class="muted"></div>
+    </section>
+    <section>
+      <h3>2. Self-correction controls</h3>
+      <label>Max rewrite retries: <b id="retriesVal">2</b></label>
+      <input id="retries" type="range" min="1" max="3" value="2">
+      <label>Top-k retrieved chunks: <b id="kVal">8</b></label>
+      <input id="topk" type="range" min="4" max="12" value="8">
+    </section>
+    <section>
+      <h3>3. Audit report</h3>
+      <a class="btn" href="/api/audit" download>Export JSON</a>
+      <a class="btn" href="/api/audit.csv" download>Export CSV</a>
+      <button id="summaryBtn" class="ghost">Show summary</button>
+      <pre id="summary" class="hidden"></pre>
+    </section>
+  </aside>
+
+  <div class="content">
+    <div class="ask">
+      <input id="q" placeholder="Ask about IPCC / IEA climate &amp; energy-policy reports…" autofocus>
+      <button id="ask">Ask</button>
+    </div>
+    <div class="examples">
+      Try:
+      <a>How much have solar and wind costs fallen since 2010?</a>
+      <a>ghg cuts needed for 1.5</a>
+      <a>What are the trade-offs of carbon capture and storage?</a>
+      <a>Who will win the football world cup?</a>
+    </div>
+
+    <div id="flow" class="flow">
+      <div class="node" data-n="retrieve">Retrieve</div><i>→</i>
+      <div class="node" data-n="grade">Grade chunks</div><i>→</i>
+      <div class="node" data-n="rewrite">Rewrite query</div><i>↺</i>
+      <div class="node" data-n="generate">Generate</div><i>→</i>
+      <div class="node" data-n="verify">Hallucination check</div><i>→</i>
+      <div class="node" data-n="final">Final</div>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h2>Verified Final Answer</h2>
+        <div id="answer" class="card muted">Ask a question to begin.</div>
+        <div id="sources"></div>
+      </div>
+      <div class="col">
+        <h2>Self-Correction &amp; Grading Audit Log</h2>
+        <div id="log" class="card"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
